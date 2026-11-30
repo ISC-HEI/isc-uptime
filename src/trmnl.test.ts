@@ -1,6 +1,6 @@
 // Unit tests for src/trmnl.ts, the fixed-size e-paper rendering.
-import { describe, expect, test } from "bun:test";
-import { TRMNL_X, renderTrmnl } from "./trmnl";
+import { describe, expect, it, test } from "bun:test";
+import { TRMNL_X, markers, renderTrmnl } from "./trmnl";
 import type { StatusPayload } from "./types";
 import outage from "./data/fixtures/outage.json";
 import maintenance from "./data/fixtures/maintenance.json";
@@ -55,5 +55,24 @@ describe("renderTrmnl", () => {
     const data = structuredClone(outage) as StatusPayload;
     data.groups[0]!.components[0]!.name = "<b>x</b>";
     expect(render(data)).toContain("&lt;b&gt;x&lt;/b&gt;");
+  });
+});
+
+describe("markers", () => {
+  it("puts one marker in the middle of each run of bad days", () => {
+    const ok = Array(10).fill("ok");
+    expect(markers([...ok, "outage", "outage", ...ok, "degraded"] as never)).toEqual([
+      { at: 11, state: "outage" },
+      { at: 22.5, state: "degraded" },
+    ]);
+  });
+
+  it("keeps the worse of two markers that would overlap", () => {
+    expect(markers(["degraded", "outage", "ok"] as never)).toEqual([{ at: 1.5, state: "outage" }]);
+    expect(markers(["outage", "maintenance", "ok"] as never)).toEqual([{ at: 0.5, state: "outage" }]);
+  });
+
+  it("ignores good days and days without data", () => {
+    expect(markers(["ok", "nodata", "ok"] as never)).toEqual([]);
   });
 });
