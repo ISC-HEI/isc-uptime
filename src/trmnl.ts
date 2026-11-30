@@ -298,7 +298,7 @@ footer h2 { padding-bottom: 0.6rem; font-size: 1.45rem; font-weight: 600; letter
     <p class="sur mono">ISC Hub / Statut</p>
     <p class="title">État des services</p>
   </div>
-  <p class="stamp">Relevé du<b>${esc(dayShort(generated))} à ${esc(time(data.generated_at))}</b>heure de Sion</p>
+  <p class="stamp">Relevé du<b>${esc(dayShort(generated))} à ${esc(time(data.generated_at))}</b></p>
 </header>
 
 <section class="hero">

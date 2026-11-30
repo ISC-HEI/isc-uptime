@@ -171,7 +171,8 @@ button:focus-visible {
   height: 0.55em;
   border-radius: 50%;
   background: var(--c, var(--nodata));
-  margin-right: 0.35em;
+  /* Clear of the halo (0.18em) and of the ring that radiates past it. */
+  margin-right: 0.6em;
   vertical-align: 0.075em;
 }
 
