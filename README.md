@@ -124,8 +124,9 @@ When the package changes upstream, re-vendor those blocks by hand.
 
 `bun run build` also writes `dist/trmnl.html`: the content alone (no header controls, no
 footer, no script), pinned to 1872 × 1404 px for a [TRMNL X](https://trmnl.com/) in landscape,
-in black, white and greys. A state is told by a shape first (icon, height of the bar), a grey
-second. The file is self-contained, fonts and logo included, because a screenshot service may
+in black, white and greys. In the 90-day strips all bars have the same height and a state is a
+grey level (the worse, the darker); each run of bad days carries the icon of its state above it.
+The file is self-contained, fonts and logo included, because a screenshot service may
 load the HTML without its sibling files. The deploy workflow then screenshots it into
 `dist/trmnl.png` with the runner's Chrome.
 
