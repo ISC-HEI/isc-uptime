@@ -247,7 +247,7 @@ header .stamp b { display: block; font-size: 2.1rem; font-weight: 600; }
 
 .hero { display: flex; align-items: center; gap: 2rem; padding: 2.5rem 0 2.25rem; }
 .hero .ico-hero { width: 6.5rem; height: 6.5rem; }
-.hero h1 { font-size: 5.6rem; font-weight: 650; letter-spacing: -0.025em; line-height: 1.05; }
+.hero h1 { font-size: 4.5rem; font-weight: 650; letter-spacing: -0.025em; line-height: 1.05; }
 .hero .overall { margin-left: auto; text-align: right; white-space: nowrap; font-size: 1.6rem; }
 .hero .overall b { display: block; font-size: 4rem; font-weight: 600; line-height: 1.1; }
 
@@ -298,7 +298,7 @@ footer h2 { padding-bottom: 0.6rem; font-size: 1.45rem; font-weight: 600; letter
     <p class="sur mono">ISC Hub / Statut</p>
     <p class="title">État des services</p>
   </div>
-  <p class="stamp">Relevé du<b>${esc(dayShort(generated))} à ${esc(time(data.generated_at))}</b></p>
+  <p class="stamp">Relevé du<b>${esc(dayShort(generated))} à ${esc(time(data.generated_at))}</b>heure de Sion</p>
 </header>
 
 <section class="hero">

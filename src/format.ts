@@ -28,7 +28,7 @@ export const STATE_LABEL: Record<VisualState, string> = {
 export function overallHeadline(state: string, activeIncidents: number): string {
   switch (visualState(state)) {
     case "ok":
-      return "Tout fonctionne.";
+      return "Tous les systèmes opérationnels.";
     case "maintenance":
       return "Maintenance en cours.";
     case "degraded":

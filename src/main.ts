@@ -35,11 +35,16 @@ function paint(data: StatusPayload, fromSnapshot: boolean) {
   root.innerHTML = renderPage(data, { base, fromSnapshot });
   // The dot is a fresh element on every paint; phase its animation to the page
   // clock so a refresh does not make it jump.
-  root.querySelector<HTMLElement>(".hero-dot")?.style.setProperty("--t", `${-Math.round(performance.now())}ms`);
-  document.title = `${data.overall.label === "All Systems Operational" ? "Tout fonctionne" : "État des services"} – ISC`;
+  // Same for the footer heart, which would otherwise skip a beat.
+  const phase = `${-Math.round(performance.now())}ms`;
+  for (const el of root.querySelectorAll<HTMLElement>(".hero-dot, .isc-footer__heart")) el.style.setProperty("--t", phase);
+  document.title = `${data.overall.label === "All Systems Operational" ? "Tous les systèmes opérationnels" : "État des services"} – ISC`;
 }
 
 paint(demoData ?? (snapshot as StatusPayload), true);
+// Entrance animations belong to the first paint only: the page is re-rendered
+// on every refresh and the headline must not fade in again each time.
+requestAnimationFrame(() => window.setTimeout(() => root.classList.add("is-settled"), 600));
 
 /* Theme FAB (delegated: the page is re-rendered on every refresh). */
 root.addEventListener("click", (e) => {
