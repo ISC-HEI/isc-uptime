@@ -18,6 +18,8 @@ export interface Component {
   current_status: DayState;
   /** 90 cells, oldest first, last cell is today. */
   history: DayState[];
+  /** Availability over the history window, measured by uptimepage from its checks. */
+  uptime_pct?: number | null;
   detail_url?: string | null;
 }
 

@@ -13,11 +13,12 @@ const DAY_MS = 86_400_000;
 /**
  * Availability of one component over its observed window.
  *
- * The public API exposes the 90-day history only as one coarse state per day,
- * so a two-minute incident would paint a whole day as "degraded". The
- * percentage is therefore computed from the incident timeline instead: every
- * incident attached to the component counts as downtime for its real duration
- * (open incidents count until the snapshot time). Planned maintenance is not
+ * Upstream's own `uptime_pct` (measured from its checks) is used when present.
+ * The incident timeline is only a fallback: `recent_incidents` covers a few
+ * weeks, not the 90 days of history, so older outages would be missed and the
+ * figure would read 100 % next to red cells. In that fallback every incident
+ * attached to the component counts as downtime for its real duration (open
+ * incidents count until the snapshot time); planned maintenance is not
  * downtime. The window starts at the first day with monitoring data so a
  * freshly added monitor is not penalised for the days before it existed.
  */
@@ -27,6 +28,9 @@ export function componentUptime(c: Component, incidents: Incident[], generated: 
   if (first < 0) return null;
 
   const days = hist.length - first;
+  if (typeof c.uptime_pct === "number" && Number.isFinite(c.uptime_pct)) {
+    return { pct: Math.max(0, Math.min(100, c.uptime_pct)), days };
+  }
   const end = generated.getTime();
   const start = end - days * DAY_MS;
 

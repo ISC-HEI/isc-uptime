@@ -22,7 +22,7 @@ small CORS relay. The page is in French.
 ## Features
 
 - **90-day history** — one strip per service on a shared month axis, coloured with the ISC petal palette
-- **Uptime percentage** — per service and overall, computed from the incident timeline over the observed window
+- **Uptime percentage** — per service and overall, measured by uptimepage over the observed window (incident timeline as fallback)
 - **Incidents and maintenance** — active, recent and planned, with Swiss time and durations
 - **Light and dark theme** — two-way toggle persisted under `isc.theme`, the same key as the ISC Hub
 - **Themes** — fourteen palettes (the five orientations, high contrast, e-paper and a few improbable ones), each in light and dark; three clicks on the footer heart open the menu
@@ -166,7 +166,7 @@ orientation palettes keep the official petal colours; the "improbable" ones are 
 scripts/snapshot.ts   fetch public JSON → src/data/status.json
 src/types.ts          payload types
 src/format.ts         French labels, Zurich time, state normalisation
-src/uptime.ts         availability from the incident timeline
+src/uptime.ts         availability (upstream uptime_pct, incident timeline as fallback)
 src/uptime.test.ts    unit tests (`bun test`), one `*.test.ts` next to the file it tests
 src/theme.ts          two-way theme, localStorage isc.theme
 src/render.ts         HTML rendering (header, hero, axis, strips, uptime, incidents, footer)
