@@ -124,6 +124,33 @@ describe("componentUptime", () => {
   });
 });
 
+describe("componentUptime with the availability measured upstream", () => {
+  test("uses uptime_pct even when no incident is listed any more", () => {
+    // An outage older than the recent_incidents window: red cell, empty incident list.
+    const c = { ...component(90), uptime_pct: 99.988 };
+    expect(componentUptime(c, [], NOW)).toEqual({ pct: 99.988, days: 90 });
+  });
+
+  test("prefers uptime_pct to the incident timeline", () => {
+    const c = { ...component(10), uptime_pct: 99.5 };
+    expect(componentUptime(c, [incident(48, 24)], NOW)).toEqual({ pct: 99.5, days: 10 });
+  });
+
+  test("falls back to the incident timeline when uptime_pct is null", () => {
+    const c = { ...component(10), uptime_pct: null };
+    expect(componentUptime(c, [incident(48, 24)], NOW)?.pct).toBeCloseTo(90, 6);
+  });
+
+  test("clamps an out-of-range uptime_pct to 0–100", () => {
+    expect(componentUptime({ ...component(90), uptime_pct: 100.2 }, [], NOW)?.pct).toBe(100);
+    expect(componentUptime({ ...component(90), uptime_pct: -1 }, [], NOW)?.pct).toBe(0);
+  });
+
+  test("still returns null without monitoring data", () => {
+    expect(componentUptime({ ...component(0), uptime_pct: 100 }, [], NOW)).toBeNull();
+  });
+});
+
 describe("formatPct", () => {
   // The decimal separator of fr-CH depends on the runtime's ICU data ("," or "."),
   // so the tests accept both instead of pinning one.
