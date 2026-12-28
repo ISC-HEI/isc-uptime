@@ -20,9 +20,24 @@
         } catch (e) {}
       })();
     </script>
+    <!-- If the page script fails to load, say so instead of leaving the page empty. -->
+    <script>
+      addEventListener(
+        "error",
+        function (e) {
+          var f = e.target && e.target.tagName === "SCRIPT" && document.getElementById("boot-fail");
+          if (f) f.hidden = false;
+        },
+        true,
+      );
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <div id="app"></div>
+    <p id="boot-fail" hidden style="max-width: 40rem; margin: 20vh auto; padding: 0 1.5rem; font: 1rem/1.5 system-ui, sans-serif">
+      La page d'état n'a pas pu se charger. <a href="./">Recharger</a>, ou consulter l'état des services sur
+      <a href="https://isc3.uptimepage.dev">isc3.uptimepage.dev</a>.
+    </p>
   </body>
 </html>
