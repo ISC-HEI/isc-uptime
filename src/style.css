@@ -810,41 +810,17 @@ button.isc-footer__heart::after {
   transform: translate(-50%, -50%);
 }
 
-/* The vendored pulse swings 23 % on a continuous sine, which reads as a
-   balloon being inflated. A heart beats twice, then rests: two short beats in
-   the first 40 % of the cycle, stillness after. Like the vendored keyframes,
-   these only ever scale DOWN from the size the SVG is drawn at, so the heart
-   stays crisp. */
+/* The beat itself is the vendored one, shared with every ISC site. Only its
+   phase is local: the page is re-rendered on every refresh (see paint() in
+   main.ts), and without the delay the heart would skip a beat. */
 @media (prefers-reduced-motion: no-preference) {
   button.isc-footer__heart {
-    animation: heart-beat 1.5s ease-out infinite;
-    /* Phased to the page clock (see paint() in main.ts). */
     animation-delay: var(--t, 0ms);
   }
 }
 
-@keyframes heart-beat {
-  0%,
-  42%,
-  100% {
-    transform: scale(0.9);
-  }
-
-  9% {
-    transform: scale(1);
-  }
-
-  19% {
-    transform: scale(0.92);
-  }
-
-  28% {
-    transform: scale(0.97);
-  }
-}
-
-/* Drawn a little larger than the vendored one, and with a shallower beat: at
-   its smallest the heart used to be a 10 px blob. */
+/* Drawn a little larger than the vendored one: at its smallest the heart
+   used to be a 10 px blob. */
 button.isc-footer__heart .isc-footer__heart-icon {
   width: 0.92rem;
   height: 0.92rem;

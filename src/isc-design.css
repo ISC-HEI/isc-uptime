@@ -352,31 +352,34 @@
   transform-origin: center;
   will-change: transform;
   backface-visibility: hidden;
-  animation: isc-heart-pulse 1.2s ease-in-out infinite;
+  /* Footer heart re-vendored from 0.3.4: the beat of isc.hevs.ch/learn, 0.7 s
+     out and 0.7 s back, growing by 1.4 (written as 1/1.4 → 1). */
+  animation: isc-heart-beat 0.7s infinite alternate;
 }
 
 .isc-footer__heart-icon {
   display: block;
-  width: 0.78rem;
-  height: 0.78rem;
+  width: 0.84rem;
+  height: 0.84rem;
 }
 
-@keyframes isc-heart-pulse {
-
-  0%,
-  100% {
-    transform: scale(0.77);
+/* The rotate(0.02deg) is invisible and deliberate: Firefox snaps an
+   axis-aligned transformed layer to whole device pixels, which shows as jumps
+   on a heart this small. */
+@keyframes isc-heart-beat {
+  from {
+    transform: rotate(0.02deg) scale(0.714);
   }
 
-  50% {
-    transform: scale(1);
+  to {
+    transform: rotate(0.02deg) scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .isc-footer__heart {
     animation: none;
-    transform: scale(0.85);
+    transform: scale(0.8);
   }
 }
 
